@@ -44,7 +44,9 @@ PROXY_URL = os.environ.get("PROXY_URL")
 # `x-api-key` header with this value. /health stays open for health checks.
 SERVICE_API_KEY = os.environ.get("SERVICE_API_KEY")
 
-BROWSER = "chrome136"
+# Browser curl_cffi impersonates (TLS + HTTP/2 fingerprint). X flags old versions
+# as automated (error 226), so this can be bumped without a code change.
+BROWSER = os.environ.get("X_BROWSER", "chrome146")
 
 # Stable session UUID — mimics a single browser tab
 CLIENT_UUID = str(uuid.uuid4())
